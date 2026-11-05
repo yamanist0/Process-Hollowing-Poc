@@ -227,10 +227,10 @@ def unmap_process_image(pi):
         raise ctypes.WinError(ctypes.get_last_error())
 
     # unmap the original image using ntunmapviewofsection
-    status = ntdll.NtUnmapViewOfSection(pi.hProcess, image_base.value)
+    state = ntdll.NtUnmapViewOfSection(pi.hProcess, image_base.value)
 
-    if status != 0:
-        raise RuntimeError(f"NtUnmapViewOfSection failed. NTSTATUS: 0x{status & 0xFFFFFFFF:08X}")
+    if state != 0:
+        raise RuntimeError(f"NtUnmapViewOfSection failed. NTSTATUS: 0x{state & 0xFFFFFFFF:08X}")
 
     return peb_address, image_base.value
 

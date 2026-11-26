@@ -294,6 +294,7 @@ def inject_payload(pi, payload_data: bytes, image_base: int):
         PAGE_EXECUTE_READWRITE,
     )
 
+    print("Remote base:", hex(remote_base))
     if not remote_base:
         raise ctypes.WinError(ctypes.get_last_error())
 

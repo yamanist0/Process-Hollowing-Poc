@@ -82,7 +82,7 @@ BYTE* ReadFileToMemory(const wchar_t* path, DWORD* outSize) {
 
     DWORD fileSize = GetFileSize(hFile, NULL);
     if (fileSize == INVALID_FILE_SIZE) {
-        fprintf(stderr, "  [!] Failed to get file size.\n");
+fprintf(stderr, "  [!] Cannot get file size. Error: %lu\n", GetLastError());
         CloseHandle(hFile);
         return NULL;
     }

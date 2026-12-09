@@ -306,7 +306,7 @@ int main() {
 
     std::cout << "\n  [+] Process hollowing completed successfully." << std::endl;
 
-    // cleanup
+// cleaning up handles so we dont leak resources
     CloseHandle(pi.hThread);
     CloseHandle(pi.hProcess);
 

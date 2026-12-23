@@ -378,6 +378,7 @@ def set_entry_point(pi, peb_address: int, remote_base: int, entry_point_rva: int
 # finally wake the thread up
 def resume_thread(pi):
     result = kernel32.ResumeThread(pi.hThread)
+    # check if the resume thread call failed
     if result == 0xFFFFFFFF:  # (DWORD)-1
         raise ctypes.WinError(ctypes.get_last_error())
 

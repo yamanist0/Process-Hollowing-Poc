@@ -155,7 +155,7 @@ bool UnmapProcessImage(PROCESS_INFORMATION& pi, DWORD64& pebAddress, DWORD64& im
 }
 
 // parses the pe and writes it into the target process
-bool InjectPayload(PROCESS_INFORMATION& pi, const std::vector<BYTE>& payload,
+bool Payload(PROCESS_INFORMATION& pi, const std::vector<BYTE>& payload,
                    DWORD64 imageBase, DWORD64& remoteBase, DWORD& entryPointRVA) {
     const BYTE* data = payload.data();
 

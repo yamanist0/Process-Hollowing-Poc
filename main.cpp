@@ -66,6 +66,7 @@ bool AskUserConsent() {
 
 // reads the whole file into a vector
 std::vector<BYTE> ReadFileToMemory(const std::wstring& path) {
+    std::wcout << L"DEBUG: Opening file: " << path << std::endl;
     std::ifstream file(path, std::ios::binary | std::ios::ate);
     if (!file.is_open()) {
         std::wcerr << L"  [!] Failed to open file: " << path << std::endl;

